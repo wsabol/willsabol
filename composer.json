@@ -2,7 +2,7 @@
     "require": {
         "php": "8.2.*",
         "ext-json": "*",
-        "twig/twig": "^3.14",
+        "twig/twig": "^3.31",
         "vlucas/phpdotenv": "^5.6",
         "phpmailer/phpmailer": "^6.9"
     },

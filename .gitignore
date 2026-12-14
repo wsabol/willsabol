@@ -1,5 +1,6 @@
 # environment file
 .env
+.idea/
 
 # os/plugin cache files
 .DS_Store
