@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 244" fill="none" stroke="#182e29" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+  <rect width="400" height="244" fill="#cde2d8" stroke="none"/>
+  <defs>
+    <pattern id="shade" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4 4 0" stroke-width=".9"/></pattern>
+    <g id="coin" fill="#fffbee">
+      <path d="M-32 0v9a32 12 0 0 0 64 0V0Z"/>
+      <ellipse rx="32" ry="12"/>
+      <ellipse rx="25" ry="8" stroke-width="1"/>
+      <path d="M-28 7v6m4-4v7m5-6v7m5-6v7m6-6v7m6-6v6m6-6v6m6-6v5m6-7v6m6-8v6m5-8v6" stroke-width="1"/>
+    </g>
+  </defs>
+  <path d="M63 165l134 55 143-70-122-52z" fill="url(#shade)" stroke="none"/>
+  <path d="M203 157v-41l32-14 32 12v41l-33 16zM134 176v-52l34-15 34 13v54l-34 15z" fill="#fcfaf0"/>
+  <path d="M240 139V63l36-16 34 13v78l-37 17zM172 170V98l35-16 34 13v73l-36 16zM102 180v-36l35-16 35 14v37l-37 16z" fill="#f7f7e9"/>
+  <path d="M240 63l33 14 37-17-34-13zM172 98l33 14 36-17-34-13zM102 144l33 14 37-16-35-14z" fill="#7ebaa2"/>
+  <path id="sides" d="M273 77v78l37-17V60zM205 112v72l36-16V95zM135 158v37l37-16v-37z" fill="#4a997c"/>
+  <use href="#sides" fill="url(#shade)" style="opacity:.3"/>
+  <path d="M107 150v27l23 10v-27zm70-46v63l23 10v-63zm68-35v65l23 10V79z" stroke="none" fill="url(#shade)"/>
+  <path d="M90 117l64-56 36 12 63-48m-26 2 26-2-6 26" stroke-width="3"/>
+  <use href="#coin" x="274" y="161"/><use href="#coin" x="274" y="151"/><use href="#coin" x="274" y="141"/>
+  <use href="#coin" x="236" y="184"/><use href="#coin" x="236" y="174"/>
+  <path d="M78 68h18M87 59v18m235 32h17m-8-8v16m-177 89h16m-8-8v16" stroke-width="1.4"/>
+</svg>

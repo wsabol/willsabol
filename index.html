@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en" id="home">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Will Sabol — Product leader &amp; full-stack developer</title>
+    <meta name="description" content="Will Sabol, VP of Development at ProMedia. Software, music projects, and a path from mechanical engineering to product leadership.">
+    <link rel="icon" href="/mark.svg">
+    <script>
+        try {
+            const theme = localStorage.getItem('theme')
+            if (theme === 'dark' || theme === 'light') document.documentElement.dataset.theme = theme
+        } catch {}
+    </script>
+    <link rel="stylesheet" href="/bulma.scss">
+    <link rel="stylesheet" href="/style.css">
+    <script type="module" src="/main.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
+    <symbol id="linkedin" viewBox="0 0 24 24">
+        <path fill="currentColor" stroke="none" fill-rule="evenodd" d="M4 1h16q3 0 3 3v16q0 3-3 3H4q-3 0-3-3V4q0-3 3-3ZM4.4 9.3v10.2h3.2V9.3zM6 4a1.85 1.85 0 1 0 .01 3.7A1.85 1.85 0 0 0 6 4Zm4 5.3v10.2h3.2v-5.2c0-3.1 3.6-3.4 3.6 0v5.2H20v-6c0-5.5-5.2-5.2-6.9-2.8V9.3Z"/>
+    </symbol>
+    <symbol id="github" viewBox="0 0 24 24">
+        <path fill="currentColor" stroke="none" d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.3 11.3 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.7 1.7.3 2.9.2 3.2.7.8 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.3.8 1 .8 2.2v3.2c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"/>
+    </symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+    <nav class="container is-flex is-align-items-center" aria-label="Main">
+        <a class="brand" href="#home" aria-label="WS. Will Sabol home">WS<span>.</span></a>
+        <button class="tool menu-button" popovertarget="links" aria-label="Menu">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h20M2 16h20"/></svg>
+        </button>
+        <div id="links" popover>
+            <a href="#projects">Projects</a>
+            <a href="#experience">Experience</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <button class="tool" id="theme" aria-label="Dark mode" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path class="moon" d="M21 13A9.2 9.2 0 0 1 11 3a9.2 9.2 0 1 0 10 10Z"/>
+                <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g>
+            </svg>
+        </button>
+    </nav>
+</header>
+<main class="container" id="main">
+    <section class="intro" aria-labelledby="name">
+        <div>
+            <p class="kicker">Product leader &amp; full-stack developer</p>
+            <h1 id="name">Will Sabol<span>.</span></h1>
+            <p class="lead">I lead development at ProMedia. Outside of work, I build tools for my family, play drums, and occasionally turn a speaker into a microphone.</p>
+            <div class="actions is-flex is-align-items-center">
+                <a href="#projects" class="button">View projects <svg aria-hidden="true"><use href="#down"/></svg></a>
+                <a class="tool" href="https://github.com/wsabol" aria-label="GitHub"><svg aria-hidden="true"><use href="#github"/></svg></a>
+                <a class="tool" href="https://www.linkedin.com/in/willsabol" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#linkedin"/></svg></a>
+            </div>
+        </div>
+        <img class="drum" src="/drum.svg" alt="Exploded drawing of a snare drum with an orange stripe" width="560" height="530">
+    </section>
+
+    <section id="projects" aria-labelledby="projects-title">
+        <div class="section-head">
+            <h2 id="projects-title">Selected projects</h2>
+            <div class="filters" role="group" aria-label="Filter projects" hidden>
+                <button aria-pressed="true" data-filter="all">All</button>
+                <button aria-pressed="false" data-filter="software">Software</button>
+                <button aria-pressed="false" data-filter="music">Music</button>
+            </div>
+        </div>
+        <div class="gallery">
+            <article data-category="software">
+                <a href="#recipes" class="project">
+                    <img src="/book.svg" width="400" height="244" alt="">
+                    <h3>Hunt Recipes <svg aria-hidden="true"><use href="#arrow"/></svg></h3>
+                </a>
+                <p>A home for the 500-plus recipes in my family’s cookbook.</p>
+                <div id="recipes" class="story">
+                    <img loading="lazy" src="/assets/images/projects/hunt-recipes.jpg" alt="The recipe collection in Hunt Recipes">
+                    <p>My mom’s side of the family loves to cook. I took our family cookbook online so we could share recipes and let each other know which ones we liked. For recipes without photos, I built an OpenAI integration that creates an image from the ingredients and instructions.</p>
+                    <a href="https://huntrecipes.app">Visit Hunt Recipes</a>
+                    <a href="https://github.com/wsabol/huntrecipes">Source on GitHub</a>
+                </div>
+            </article>
+            <article data-category="software">
+                <a href="#finance" class="project">
+                    <img src="/finance.svg" width="400" height="244" alt="">
+                    <h3>JRSPay <svg aria-hidden="true"><use href="#arrow"/></svg></h3>
+                </a>
+                <p>A financial planning app I built for my family, from monthly spending to retirement.</p>
+                <div id="finance" class="story">
+                    <img loading="lazy" src="/assets/images/projects/jrs-pay.jpg" alt="Retirement projections in JRSPay">
+                    <p>I wanted to see our household finances the way a business sees its books. I brought our accounts and investments together to generate balance sheets and profit and loss statements. The retirement planner lets us change assumptions and see how they affect our savings over time.</p>
+                </div>
+            </article>
+            <article data-category="music">
+                <a href="#microphone" class="project">
+                    <img src="/speaker.svg" width="400" height="244" alt="">
+                    <h3>Subkick microphone <svg aria-hidden="true"><use href="#arrow"/></svg></h3>
+                </a>
+                <p>A woofer wired in reverse to pick up the low end of a kick drum.</p>
+                <div id="microphone" class="story">
+                    <img loading="lazy" src="/assets/images/projects/subkick.jpeg" alt="My handmade microphone in a drum shell">
+                    <p>A speaker turns an electrical signal into motion. Wire it in reverse and the moving cone generates a signal instead. I mounted the woofer in a drum-like enclosure and added a phase inverter and an analog low-pass filter for recording low frequencies.</p>
+                    <a href="https://soundcloud.com/wsabol39/subkick-operation">Listen on SoundCloud</a>
+                </div>
+            </article>
+            <article class="more" data-category="music software">
+                <a href="https://music.willsabol.com" class="project">
+                    <img loading="lazy" src="/assets/images/projects/music.png" width="400" height="244" alt="">
+                    <h3>Music portfolio <svg aria-hidden="true"><use href="#arrow"/></svg></h3>
+                </a>
+                <p>I play gigs and collect drums. I built this site to share my work as a musician.</p>
+            </article>
+            <article class="more" data-category="software">
+                <a href="https://github.com/wsabol/willsabol" class="project">
+                    <img loading="lazy" src="/assets/images/background.jpg" width="400" height="244" alt="">
+                    <h3>This portfolio <svg aria-hidden="true"><use href="#arrow"/></svg></h3>
+                </a>
+                <p>The source for this site, built with HTML, Bulma, and a little JavaScript.</p>
+            </article>
+        </div>
+    </section>
+    <section id="experience" class="split">
+        <h2>Experience</h2>
+        <div class="history">
+            <h3>ProMedia <small>2016 – Present</small></h3>
+            <h4>VP of Development · November 2022 – Present</h4>
+            <p>I lead product planning and hiring, and work with the team to weigh customer needs against business and technical constraints. I led a redesign around a shared design system, rebuilt our call routing platform on Twilio, and built a Comscore audience metrics dashboard.</p>
+            <h4>Senior Software Engineer · June 2018 – October 2022</h4>
+            <p>I built a media buying suite that integrates Nielsen ratings, along with tools for creating custom reports and scheduling delivery to clients. I also introduced Scrum to the team.</p>
+            <h3>Freelance web consulting <small>2009 – 2016</small></h3>
+            <h4>Consultant · Part-time</h4>
+            <p>I supported WordPress and other content management systems, built a social network for my college leadership organization, and tutored students in programming, calculus, and physics.</p>
+            <h3>Veros Systems <small>2008 – 2010</small></h3>
+            <h4>Software Developer · Part-time</h4>
+            <p>I wrote C and C++ software to detect faults in turbomachinery and built a secure wireless pipeline to bring equipment data into MySQL for monitoring.</p>
+        </div>
+    </section>
+    <section id="about" class="split">
+        <div>
+            <h2>About me</h2>
+            <img loading="lazy" class="portrait" src="/assets/images/will-professional-square.jpg" width="220" height="220" alt="Will Sabol">
+        </div>
+        <div class="history">
+            <p class="lead">I studied mechanical engineering before I went into software. My first systems had a lot more moving parts.</p>
+            <p>At Texas A&amp;M, I studied dynamics, vibrations, control systems, and mathematical modeling. For our senior project, we worked with NASA engineers on a lunar lander. I led the team designing the propulsion controls to get it from orbit to the surface.</p>
+            <p>Over more than a decade in web development, I’ve worked on everything from figuring out what a customer needs to designing, building, and scaling the software. I still make time to build things with my hands, especially when a drum kit is involved.</p>
+            <h3>Education</h3>
+            <h4>Texas A&amp;M University · 2010</h4>
+            <p>B.S. in Mechanical Engineering, with a minor in Mathematics and Business</p>
+            <h4>freeCodeCamp · 2016</h4>
+            <p>Front End Web Development Certification · 400 hours of coursework</p>
+        </div>
+    </section>
+    <section id="contact" class="split">
+        <div>
+            <h2>Get in touch</h2>
+            <a href="https://www.linkedin.com/in/willsabol">LinkedIn <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="https://github.com/wsabol">GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <form method="post" action="/api/contact/">
+            <div class="columns">
+                <div class="column">
+                    <label class="label" for="sender">Name</label>
+                    <input class="input" id="sender" name="name" autocomplete="name" required maxlength="100">
+                </div>
+                <div class="column">
+                    <label class="label" for="email">Email</label>
+                    <input class="input" id="email" name="email" type="email" autocomplete="email" required maxlength="254">
+                </div>
+            </div>
+            <label class="label" for="message">Message</label>
+            <textarea class="textarea" id="message" name="message" required maxlength="3000"></textarea>
+            <button class="button mt-5">Send message <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            <p role="status" class="mt-3"></p>
+        </form>
+    </section>
+</main>
+<footer class="container section-head">
+    <p>© Will Sabol</p>
+    <a href="#home">Back to top <svg aria-hidden="true" style="rotate:180deg"><use href="#down"/></svg></a>
+</footer>
+</body>
+</html>
