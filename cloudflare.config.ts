@@ -17,6 +17,12 @@ export default defineConfig(({ mode }) => ({
             EMAIL_CONTACT: bindings.secret(),
             CONTACT_LIMIT: bindings.rateLimit({ namespace: '1001', simple: { limit: 4, period: 60 } }),
         },
-        observability: { enabled: true, traces: { enabled: true }, redactQueryString: true },
+        observability: {
+            enabled: true,
+            traces: {
+                enabled: false
+            },
+            redactQueryString: false
+        },
     },
 }))
