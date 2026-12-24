@@ -1,6 +1,6 @@
 # Will Sabol
 
-React, Bulma, and Vite with a Cloudflare Worker for the contact form. Edit the résumé in `App.jsx` and project stories in `projects.json`. Vite generates an HTML page for the homepage and each project so direct links work without JavaScript. Images live in `public/assets/`.
+React, Bulma, and Vite with a Cloudflare Worker for the contact form. Edit the résumé in `src/App.jsx` and project stories in `src/projects.json`. Vite generates an HTML page for the homepage and each project so direct links work without JavaScript. Vite serves `public/assets/` at `/assets/`.
 
 ## Local development
 
@@ -8,7 +8,7 @@ Use Node 24 and run `npm ci`. Copy `.env.example` to `.dev.vars` for local email
 
 ## Checks
 
-Run `npx playwright install chromium` once, then `npm run build` and `npm test`. Playwright starts a local preview of the build. The tests use example addresses with the simulated email binding.
+Playwright is only used for automated tests. Run `npx playwright install chromium` once, then `npm run build` and `npm test`. Playwright starts a local preview of the build. The tests use example addresses with the simulated email binding.
 
 ## Cloudflare after merge
 

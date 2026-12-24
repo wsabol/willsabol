@@ -3,8 +3,8 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { createElement } from 'react'
 import { renderToString } from 'react-dom/server'
-import App from './App.jsx'
-import projects from './projects.json' with { type: 'json' }
+import App from './src/App.jsx'
+import projects from './src/projects.json' with { type: 'json' }
 
 // Reuse Vite's compiled HTML shell, including its hashed styles and scripts.
 function renderPage(template, project) {
