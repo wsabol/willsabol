@@ -47,7 +47,7 @@ export default function Projects() {
 }
 
 export function ProjectDetail({ project }) {
-    const { title, summary, image, story, links } = project
+    const { title, summary, image, story, links, stack, challenges } = project
     const [back, setBack] = useState('/#projects')
     useEffect(() => {
         if (!document.referrer) return
@@ -65,6 +65,7 @@ export function ProjectDetail({ project }) {
                 <div>
                     <h1>{title}</h1>
                     <p className="summary">{summary}</p>
+                    {stack && <h2>Why I built it</h2>}
                     {story.split('\n\n').map(paragraph => <p key={paragraph}>{paragraph}</p>)}
                     {Object.entries(links).map(([label, url]) => (
                         <a key={url} href={url}>{label} <svg aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -72,6 +73,30 @@ export function ProjectDetail({ project }) {
                 </div>
                 <img src={image} alt={title}/>
             </div>
+            {stack && (
+                <div className="project-notes">
+                    <section>
+                        <h2>Tech stack</h2>
+                        <dl>
+                            {Object.entries(stack).map(([label, tools]) => (
+                                <div key={label}>
+                                    <dt>{label}</dt>
+                                    <dd>{tools}</dd>
+                                </div>
+                            ))}
+                        </dl>
+                    </section>
+                    <section>
+                        <h2>Technical challenges</h2>
+                        {challenges.map(({ title, body }) => (
+                            <div key={title}>
+                                <h3>{title}</h3>
+                                <p>{body}</p>
+                            </div>
+                        ))}
+                    </section>
+                </div>
+            )}
         </div>
     )
 }

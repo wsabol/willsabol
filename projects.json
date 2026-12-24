@@ -4,7 +4,28 @@
         "category": "software",
         "image": "/assets/images/projects/hunt-recipes.jpg",
         "summary": "A home for the 500-plus recipes in my family’s cookbook.",
-        "story": "My mom’s side of the family loves to cook. I took our family cookbook online so we could share recipes and let each other know which ones we liked.\n\nFor recipes without photos, I built an OpenAI integration that creates an image from the ingredients and instructions.",
+        "story": "In 1997, Joan and Stuart Sabol collected 14 summers of family reunion recipes in Summers with the Hunts. They wrote in the introduction, “But this is only a beginning.”\n\nI built Hunt Recipes so my mom’s side of the family could keep adding to the book. If you remember who made a dish but can’t recall its name, you can search by cook. Anyone can browse the recipes, members can save favorites, and family chefs can publish new ones.",
+        "stack": {
+            "Frontend": "Twig, Bootstrap 5, JavaScript, jQuery, Vite",
+            "Backend": "PHP, Laravel 12, MySQL",
+            "Sign-in": "Firebase Authentication with Google and email links",
+            "Recipe images": "OpenAI generates images from recipe titles and ingredients.",
+            "Testing and deployment": "PHPUnit, Firebase Auth Emulator, GitHub Actions"
+        },
+        "challenges": [
+            {
+                "title": "Making the math work in a kitchen",
+                "body": "Double 1⅓ cups and you expect to see 2⅔ cups. The database stores three decimal places, so the math gives you 2.666. I defined the fractions each measuring cup or spoon can represent and allowed for rounding when matching decimals to fractions. Every change in serving size starts from the original quantities so rounding errors don’t accumulate."
+            },
+            {
+                "title": "Keeping shared links working",
+                "body": "If two relatives submit recipes called “Cookies,” their URLs end in cookies and cookies-2. What happens when someone names a third recipe “Cookies 2”? I wrote a test for that exact case. The app tries suffixes until it finds an unused URL, then keeps it even if the title changes. Old numeric links redirect to the new addresses."
+            },
+            {
+                "title": "Changing sign-in without losing authorship",
+                "body": "Switching to passwordless sign-in meant connecting new Firebase identities to existing favorites and recipes. I kept those relationships in MySQL and wrote a migration that skips accounts it’s already linked, so I could safely restart it. Firebase verifies who signed in. Laravel checks which recipes that person can edit."
+            }
+        ],
         "links": {
             "Visit Hunt Recipes": "https://huntrecipes.app",
             "Source on GitHub": "https://github.com/wsabol/huntrecipes"
