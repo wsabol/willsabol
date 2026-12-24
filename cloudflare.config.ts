@@ -18,7 +18,7 @@ export default defineConfig(({ mode }) => ({
             CONTACT_LIMIT: bindings.rateLimit({ namespace: '1001', simple: { limit: 4, period: 60 } }),
         },
         observability: {
-            enabled: true,
+            enabled: false,
             traces: {
                 enabled: false
             },
