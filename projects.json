@@ -37,7 +37,28 @@
         "category": "software",
         "image": "/assets/images/projects/jrs-pay.jpg",
         "summary": "A financial planning app I built for my family, from monthly spending to retirement.",
-        "story": "I wanted to see our household finances the way a business sees its books. I brought our accounts and investments together to generate balance sheets and profit and loss statements.\n\nThe retirement planner lets us change assumptions and see how they affect our savings over time.",
+        "story": "Where did our money go this year? If we keep saving at this rate, when could we retire? I built JRSPay so my family could answer both questions from the same set of numbers.\n\nI drew on my business and finance background to put together a household balance sheet and a profit and loss statement. We can see how our assets and debts have changed year over year, then try a different savings rate in the retirement planner.",
+        "stack": {
+            "Frontend": "Twig, Bootstrap 5, jQuery, Chart.js, Vite",
+            "Backend": "PHP, Laravel 12, MySQL",
+            "Reporting": "PhpSpreadsheet for Excel exports",
+            "Sign-in and integrations": "Google OAuth, Laravel Socialite, Passport, Laravel MCP",
+            "Testing and deployment": "PHPUnit, GitHub Actions"
+        },
+        "challenges": [
+            {
+                "title": "Modeling retirement one paycheck at a time",
+                "body": "A contribution in January has more time to grow than one in December. I split annual contributions across 26 pay periods and converted the annual return into a rate that compounds back to the same yearly figure. The chart starts with actual balances, then shows how three different return assumptions change the outcome."
+            },
+            {
+                "title": "Keeping Excel and the app in agreement",
+                "body": "If I change a loan balance in Excel, net worth should update with it. I used PhpSpreadsheet to generate formulas for totals and ratios across multiple years. Before the workbook downloads, JRSPay evaluates those formulas for every year and compares the results with the web report. A discrepancy of more than a cent in a dollar amount stops the export."
+            },
+            {
+                "title": "Recording a bill payment exactly once",
+                "body": "If an AI assistant records a payment and the connection drops before it gets a reply, what should happen when it tries again? My Model Context Protocol (MCP) integration saves the payment and a fingerprint of the request in one database transaction so a retry returns the original result. A separate check catches the same transaction under a new request. If only the amount and date look similar, JRSPay asks for review."
+            }
+        ],
         "links": {},
         "path": "/projects/jrspay/"
     },

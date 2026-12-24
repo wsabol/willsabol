@@ -66,12 +66,15 @@ test('static pages and mobile navigation without JavaScript', async ({ browser }
     await page.getByRole('button', { name: 'Menu' }).click()
     await expect(page.locator('#links')).toBeVisible()
     await expect(page.getByRole('heading', { name: /VP of Development/ })).toBeVisible()
-    await page.goto('/projects/hunt-recipes/')
-    await expect(page.getByText('Visit Hunt Recipes')).toBeVisible()
-    for (const name of ['Why I built it', 'Tech stack', 'Technical challenges']) {
-        await expect(page.getByRole('heading', { name, level: 2 })).toBeVisible()
+    for (const slug of ['hunt-recipes', 'jrspay']) {
+        await page.goto('/projects/' + slug + '/')
+        for (const name of ['Why I built it', 'Tech stack', 'Technical challenges']) {
+            await expect(page.getByRole('heading', { name, level: 2 })).toBeVisible()
+        }
+        await expect(page.getByText(/Laravel 12, MySQL/)).toBeVisible()
+        await expect(page.getByRole('heading', { level: 3 })).toHaveCount(3)
+        if (slug === 'hunt-recipes') await expect(page.getByText('Visit Hunt Recipes')).toBeVisible()
     }
-    await expect(page.getByText(/Laravel 12, MySQL/)).toBeVisible()
     await page.getByRole('link', { name: 'Back to projects' }).click()
     await expect(page.getByRole('heading', { name: 'Selected projects' })).toBeInViewport()
     await page.close()
