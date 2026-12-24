@@ -1,0 +1,58 @@
+[
+    {
+        "title": "Hunt Recipes",
+        "category": "software",
+        "image": "/assets/images/projects/hunt-recipes.jpg",
+        "summary": "A home for the 500-plus recipes in my family’s cookbook.",
+        "story": "My mom’s side of the family loves to cook. I took our family cookbook online so we could share recipes and let each other know which ones we liked.\n\nFor recipes without photos, I built an OpenAI integration that creates an image from the ingredients and instructions.",
+        "links": {
+            "Visit Hunt Recipes": "https://huntrecipes.app",
+            "Source on GitHub": "https://github.com/wsabol/huntrecipes"
+        },
+        "path": "/projects/hunt-recipes/"
+    },
+    {
+        "title": "JRSPay",
+        "category": "software",
+        "image": "/assets/images/projects/jrs-pay.jpg",
+        "summary": "A financial planning app I built for my family, from monthly spending to retirement.",
+        "story": "I wanted to see our household finances the way a business sees its books. I brought our accounts and investments together to generate balance sheets and profit and loss statements.\n\nThe retirement planner lets us change assumptions and see how they affect our savings over time.",
+        "links": {},
+        "path": "/projects/jrspay/"
+    },
+    {
+        "title": "Subkick microphone",
+        "category": "music",
+        "image": "/assets/images/projects/subkick.jpeg",
+        "summary": "A woofer wired in reverse to pick up the low end of a kick drum.",
+        "story": "A speaker turns an electrical signal into motion. Wire it in reverse and the moving cone generates a signal instead.\n\nI mounted the woofer in a drum-like enclosure and added a phase inverter and an analog low-pass filter for recording low frequencies.",
+        "links": {
+            "Listen on SoundCloud": "https://soundcloud.com/wsabol39/subkick-operation"
+        },
+        "path": "/projects/subkick/"
+    },
+    {
+        "title": "Music portfolio",
+        "compact": true,
+        "category": "music software",
+        "image": "/assets/images/projects/music.png",
+        "summary": "I play gigs and collect drums. I built this site to share my work as a musician.",
+        "path": "/projects/music/",
+        "story": "I’m a gigging drummer and a drum collector. Building my own music site gave me a place to introduce myself as a musician and share my playing experience with people looking for a drummer.",
+        "links": {
+            "Visit music portfolio": "https://music.willsabol.com"
+        }
+    },
+    {
+        "title": "This portfolio",
+        "compact": true,
+        "category": "software",
+        "image": "/assets/images/background.jpg",
+        "summary": "The source for this site, built with React, Bulma, and Vite.",
+        "path": "/projects/portfolio/",
+        "story": "A repository can show how I built something. I wanted a place to explain why I built it, who uses it, and how it connects to the rest of my work. That includes the projects on my workbench as well as the ones on GitHub.\n\nVite renders the React pages to HTML at build time. Bulma provides the foundation for the layout and form controls. A Cloudflare Worker handles the contact form.",
+        "links": {
+            "Source on GitHub": "https://github.com/wsabol/willsabol"
+        }
+    }
+]

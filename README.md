@@ -1,6 +1,6 @@
 # Will Sabol
 
-A single HTML page with modular Bulma styles, local fonts, and a Cloudflare Worker for the contact form. Edit the résumé and project stories in `index.html`. The artwork lives in `public/`.
+React, Bulma, and Vite with a Cloudflare Worker for the contact form. Edit the résumé in `App.jsx` and project stories in `projects.json`. Vite generates an HTML page for the homepage and each project so direct links work without JavaScript. Images live in `public/assets/`.
 
 ## Local development
 

@@ -36,25 +36,40 @@ test('filter projects and read each story by keyboard', async ({ page }) => {
         await page.getByRole('button', { name, exact: true }).click()
         await expect(page.getByRole('article')).toHaveCount(count)
     }
-    for (const title of ['Hunt Recipes', 'JRSPay', 'Subkick microphone']) {
+    for (const title of ['Hunt Recipes', 'JRSPay', 'Subkick microphone', 'Music portfolio', 'This portfolio']) {
         const link = page.getByRole('link', { name: title, exact: true })
         await link.focus()
         await page.keyboard.press('Enter')
-        const dialog = page.getByRole('dialog', { name: title })
-        await expect(dialog).toBeVisible()
-        await expect.poll(() => dialog.locator('img').evaluate(img => img.naturalWidth)).toBeGreaterThan(0)
-        await page.keyboard.press('Escape')
-        await expect(link).toBeFocused()
+        await expect(page).toHaveURL(/\/projects\/[a-z-]+\/$/)
+        await expect(page).toHaveTitle(title + ' — Will Sabol')
+        await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible()
+        await expect.poll(() => page.locator('main img').evaluate(img => img.naturalWidth)).toBeGreaterThan(0)
+        await page.getByRole('link', { name: 'Back to projects' }).click()
+        await expect(page).toHaveURL(/\/#projects$/)
+        await expect(page.getByRole('heading', { name: 'Selected projects' })).toBeInViewport()
     }
 })
 
-test('inline content and mobile navigation without JavaScript', async ({ browser }) => {
+test('return to a filtered list from a project page', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/#projects')
+    await page.getByRole('button', { name: 'Music', exact: true }).click()
+    await page.getByRole('link', { name: 'Subkick microphone' }).click()
+    await page.getByRole('link', { name: 'Back to projects' }).click()
+    await expect(page.getByRole('article')).toHaveCount(2)
+    await expect(page.getByRole('button', { name: 'Music', exact: true })).toHaveAttribute('aria-pressed', 'true')
+})
+
+test('static pages and mobile navigation without JavaScript', async ({ browser }) => {
     const page = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 390, height: 800 } })
     await page.goto('/')
     await page.getByRole('button', { name: 'Menu' }).click()
     await expect(page.locator('#links')).toBeVisible()
+    await expect(page.getByRole('heading', { name: /VP of Development/ })).toBeVisible()
+    await page.goto('/projects/hunt-recipes/')
     await expect(page.getByText('Visit Hunt Recipes')).toBeVisible()
-    await expect(page.getByText('VP of Development', { exact: false })).toBeVisible()
+    await page.getByRole('link', { name: 'Back to projects' }).click()
+    await expect(page.getByRole('heading', { name: 'Selected projects' })).toBeInViewport()
     await page.close()
 })
 
@@ -82,3 +97,15 @@ for (const colorScheme of ['light', 'dark']) {
         expect(violations.map(v => [v.id, v.nodes.map(n => n.target)])).toEqual([])
     })
 }
+
+test('mobile detail page is accessible and links back to the résumé', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 780 })
+    await page.goto('/projects/subkick/')
+    await expect(page.getByRole('heading', { name: 'Subkick microphone' })).toBeVisible()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+    const { violations } = await new AxeBuilder({ page }).analyze()
+    expect(violations.map(v => v.id)).toEqual([])
+    await page.getByRole('button', { name: 'Menu' }).click()
+    await page.getByRole('navigation').getByText('Experience').click()
+    await expect(page.getByRole('heading', { name: 'Experience' })).toBeInViewport()
+})

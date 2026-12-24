@@ -1,12 +1,16 @@
 import { bindings, defineConfig } from 'cf/config'
 import * as entrypoint from './worker.js' with { type: 'cf-worker' }
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
     worker: {
         name: 'willsabol',
         compatibilityDate: '2026-12-24',
         entrypoint,
-        assets: { runWorkerFirst: ['/api/*'] },
+        assets: {
+            runWorkerFirst: ['/api/*'],
+            // Vite generates the individual project pages during the production build.
+            notFoundHandling: mode === 'development' ? 'single-page-application' : 'none',
+        },
         env: {
             EMAIL: bindings.sendEmail(),
             EMAIL_FROM: bindings.secret(),
@@ -15,4 +19,4 @@ export default defineConfig({
         },
         observability: { enabled: true, traces: { enabled: true }, redactQueryString: true },
     },
-})
+}))
