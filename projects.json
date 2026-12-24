@@ -53,14 +53,29 @@
             {
                 "title": "Keeping Excel and the app in agreement",
                 "body": "If I change a loan balance in Excel, net worth should update with it. I used PhpSpreadsheet to generate formulas for totals and ratios across multiple years. Before the workbook downloads, JRSPay evaluates those formulas for every year and compares the results with the web report. A discrepancy of more than a cent in a dollar amount stops the export."
-            },
-            {
-                "title": "Recording a bill payment exactly once",
-                "body": "If an AI assistant records a payment and the connection drops before it gets a reply, what should happen when it tries again? My Model Context Protocol (MCP) integration saves the payment and a fingerprint of the request in one database transaction so a retry returns the original result. A separate check catches the same transaction under a new request. If only the amount and date look similar, JRSPay asks for review."
             }
         ],
         "links": {},
-        "path": "/projects/jrspay/"
+        "path": "/projects/jrspay/",
+        "feature": {
+            "id": "mcp",
+            "title": "MCP integration",
+            "example": "What changed our net worth more last year, our assets or our debts?",
+            "topics": [
+                {
+                    "title": "Asking questions about the books",
+                    "body": "I built a Model Context Protocol (MCP) server so an AI assistant can answer questions like this using the same figures I see in JRSPay. The assistant can request two year-end balance sheets, compare the debt totals, and explain how much of the change came from assets and how much came from debt."
+                },
+                {
+                    "title": "Controlling what an assistant can record",
+                    "body": "I gave the assistant read access by default. It can use the merchant, amount, and billing cycle to match a posted transaction to a bill. Recording that payment in JRSPay requires a separate OAuth permission. The tool never moves money."
+                },
+                {
+                    "title": "Recording a payment exactly once",
+                    "body": "What if the connection drops just after JRSPay saves a payment? I store the payment and a fingerprint of the request in one database transaction. A retry returns the original result. If the same bank transaction arrives in a new request, JRSPay recognizes it by its source ID. A similar amount and date alone trigger a review."
+                }
+            ]
+        }
     },
     {
         "title": "Subkick microphone",

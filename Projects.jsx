@@ -46,8 +46,17 @@ export default function Projects() {
     )
 }
 
+function Topics({ items }) {
+    return items.map(({ title, body }) => (
+        <div key={title}>
+            <h3>{title}</h3>
+            <p>{body}</p>
+        </div>
+    ))
+}
+
 export function ProjectDetail({ project }) {
-    const { title, summary, image, story, links, stack, challenges } = project
+    const { title, summary, image, story, links, stack, challenges, feature } = project
     const [back, setBack] = useState('/#projects')
     useEffect(() => {
         if (!document.referrer) return
@@ -88,14 +97,18 @@ export function ProjectDetail({ project }) {
                     </section>
                     <section>
                         <h2>Technical challenges</h2>
-                        {challenges.map(({ title, body }) => (
-                            <div key={title}>
-                                <h3>{title}</h3>
-                                <p>{body}</p>
-                            </div>
-                        ))}
+                        <Topics items={challenges}/>
                     </section>
                 </div>
+            )}
+            {feature && (
+                <section className="project-notes" id={feature.id} aria-labelledby={feature.id + '-title'}>
+                    <div>
+                        <h2 id={feature.id + '-title'}>{feature.title}</h2>
+                        <blockquote>“{feature.example}”</blockquote>
+                    </div>
+                    <div><Topics items={feature.topics}/></div>
+                </section>
             )}
         </div>
     )

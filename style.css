@@ -113,11 +113,12 @@ main { flex: 1 }
     padding-top: clamp(2.5rem, 5vw, 4rem);
 }
 .project-notes h2 { font-size: clamp(1.6rem, 2.2vw, 2rem); margin-bottom: 1.8rem }
+.project-notes blockquote { border-left: 2px solid var(--accent); padding-left: 1rem; font-size: 1.12rem; line-height: 1.65 }
 .project-notes dt { font-weight: 600; font-size: .94rem }
 .project-notes dd, .project-notes p { color: var(--muted); line-height: 1.75; margin-top: .4rem }
 .project-notes dd { font-size: .96rem; margin: .2rem 0 1.15rem }
 .project-notes p { max-width: 68ch }
-.project-notes div + div h3 { margin-top: 2rem }
+.project-notes div + div > h3 { margin-top: 2rem }
 .split { display: grid; grid-template-columns: 36% 1fr; gap: 2rem }
 .history h3:not(:first-child) { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--line) }
 .history small { font-size: .86rem; font-weight: 450; color: var(--muted); letter-spacing: normal }

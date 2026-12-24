@@ -72,8 +72,16 @@ test('static pages and mobile navigation without JavaScript', async ({ browser }
             await expect(page.getByRole('heading', { name, level: 2 })).toBeVisible()
         }
         await expect(page.getByText(/Laravel 12, MySQL/)).toBeVisible()
-        await expect(page.getByRole('heading', { level: 3 })).toHaveCount(3)
-        if (slug === 'hunt-recipes') await expect(page.getByText('Visit Hunt Recipes')).toBeVisible()
+        const mcp = page.getByRole('region', { name: 'MCP integration' })
+        if (slug === 'jrspay') {
+            await expect(mcp.getByRole('heading', { level: 2 })).toBeVisible()
+            await expect(mcp.getByRole('heading', { level: 3 })).toHaveCount(3)
+            await expect(mcp.getByText(/never moves money/)).toBeVisible()
+        } else {
+            await expect(mcp).toHaveCount(0)
+            await expect(page.getByRole('heading', { level: 3 })).toHaveCount(3)
+            await expect(page.getByText('Visit Hunt Recipes')).toBeVisible()
+        }
     }
     await page.getByRole('link', { name: 'Back to projects' }).click()
     await expect(page.getByRole('heading', { name: 'Selected projects' })).toBeInViewport()
