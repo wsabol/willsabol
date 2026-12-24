@@ -1,0 +1,115 @@
+[
+    {
+        "title": "Hunt Recipes",
+        "category": "software",
+        "image": "/assets/images/projects/hunt-recipes.jpg",
+        "summary": "A home for the 500-plus recipes in my family’s cookbook.",
+        "story": "In 1997, Joan and Stuart Sabol collected 14 summers of family reunion recipes in Summers with the Hunts. They wrote in the introduction, “But this is only a beginning.”\n\nI built Hunt Recipes so my mom’s side of the family could keep adding to the book. If you remember who made a dish but can’t recall its name, you can search by cook. Anyone can browse the recipes, members can save favorites, and family chefs can publish new ones.",
+        "stack": {
+            "Frontend": "Twig, Bootstrap 5, JavaScript, jQuery, Vite",
+            "Backend": "PHP, Laravel 12, MySQL",
+            "Sign-in": "Firebase Authentication with Google and email links",
+            "Recipe images": "OpenAI generates images from recipe titles and ingredients.",
+            "Testing and deployment": "PHPUnit, Firebase Auth Emulator, GitHub Actions"
+        },
+        "challenges": [
+            {
+                "title": "Making the math work in a kitchen",
+                "body": "Double 1⅓ cups and you expect to see 2⅔ cups. The database stores three decimal places, so the math gives you 2.666. I defined the fractions each measuring cup or spoon can represent and allowed for rounding when matching decimals to fractions. Every change in serving size starts from the original quantities so rounding errors don’t accumulate."
+            },
+            {
+                "title": "Keeping shared links working",
+                "body": "If two relatives submit recipes called “Cookies,” their URLs end in cookies and cookies-2. What happens when someone names a third recipe “Cookies 2”? I wrote a test for that exact case. The app tries suffixes until it finds an unused URL, then keeps it even if the title changes. Old numeric links redirect to the new addresses."
+            },
+            {
+                "title": "Changing sign-in without losing authorship",
+                "body": "Switching to passwordless sign-in meant connecting new Firebase identities to existing favorites and recipes. I kept those relationships in MySQL and wrote a migration that skips accounts it’s already linked, so I could safely restart it. Firebase verifies who signed in. Laravel checks which recipes that person can edit."
+            }
+        ],
+        "links": {
+            "Visit Hunt Recipes": "https://huntrecipes.app",
+            "Source on GitHub": "https://github.com/wsabol/huntrecipes"
+        },
+        "path": "/projects/hunt-recipes/"
+    },
+    {
+        "title": "JRSPay",
+        "category": "software",
+        "image": "/assets/images/projects/jrs-pay.jpg",
+        "summary": "A financial planning app I built for my family, from monthly spending to retirement.",
+        "story": "Where did our money go this year? If we keep saving at this rate, when could we retire? I built JRSPay so my family could answer both questions from the same set of numbers.\n\nI drew on my business and finance background to put together a household balance sheet and a profit and loss statement. We can see how our assets and debts have changed year over year, then try a different savings rate in the retirement planner.",
+        "stack": {
+            "Frontend": "Twig, Bootstrap 5, jQuery, Chart.js, Vite",
+            "Backend": "PHP, Laravel 12, MySQL",
+            "Reporting": "PhpSpreadsheet for Excel exports",
+            "Sign-in and integrations": "Google OAuth, Laravel Socialite, Passport, Laravel MCP",
+            "Testing and deployment": "PHPUnit, GitHub Actions"
+        },
+        "challenges": [
+            {
+                "title": "Modeling retirement one paycheck at a time",
+                "body": "A contribution in January has more time to grow than one in December. I split annual contributions across 26 pay periods and converted the annual return into a rate that compounds back to the same yearly figure. The chart starts with actual balances, then shows how three different return assumptions change the outcome."
+            },
+            {
+                "title": "Keeping Excel and the app in agreement",
+                "body": "If I change a loan balance in Excel, net worth should update with it. I used PhpSpreadsheet to generate formulas for totals and ratios across multiple years. Before the workbook downloads, JRSPay evaluates those formulas for every year and compares the results with the web report. A discrepancy of more than a cent in a dollar amount stops the export."
+            }
+        ],
+        "links": {},
+        "path": "/projects/jrspay/",
+        "feature": {
+            "id": "mcp",
+            "title": "MCP integration",
+            "example": "What changed our net worth more last year, our assets or our debts?",
+            "topics": [
+                {
+                    "title": "Asking questions about the books",
+                    "body": "I built a Model Context Protocol (MCP) server so an AI assistant can answer questions like this using the same figures I see in JRSPay. The assistant can request two year-end balance sheets, compare the debt totals, and explain how much of the change came from assets and how much came from debt."
+                },
+                {
+                    "title": "Controlling what an assistant can record",
+                    "body": "I gave the assistant read access by default. It can use the merchant, amount, and billing cycle to match a posted transaction to a bill. Recording that payment in JRSPay requires a separate OAuth permission. The tool never moves money."
+                },
+                {
+                    "title": "Recording a payment exactly once",
+                    "body": "What if the connection drops just after JRSPay saves a payment? I store the payment and a fingerprint of the request in one database transaction. A retry returns the original result. If the same bank transaction arrives in a new request, JRSPay recognizes it by its source ID. A similar amount and date alone trigger a review."
+                }
+            ]
+        }
+    },
+    {
+        "title": "Subkick microphone",
+        "category": "music",
+        "image": "/assets/images/projects/subkick.jpeg",
+        "summary": "A woofer wired in reverse to pick up the low end of a kick drum.",
+        "story": "A speaker turns an electrical signal into motion. Wire it in reverse and the moving cone generates a signal instead.\n\nI mounted the woofer in a drum-like enclosure and added a phase inverter and an analog low-pass filter for recording low frequencies.",
+        "links": {
+            "Listen on SoundCloud": "https://soundcloud.com/wsabol39/subkick-operation"
+        },
+        "path": "/projects/subkick/"
+    },
+    {
+        "title": "Music portfolio",
+        "compact": true,
+        "category": "music software",
+        "image": "/assets/images/projects/music.png",
+        "summary": "I play gigs and collect drums. I built this site to share my work as a musician.",
+        "path": "/projects/music/",
+        "story": "I’m a gigging drummer and a drum collector. Building my own music site gave me a place to introduce myself as a musician and share my playing experience with people looking for a drummer.",
+        "links": {
+            "Visit music portfolio": "https://music.willsabol.com"
+        }
+    },
+    {
+        "title": "This portfolio",
+        "compact": true,
+        "category": "software",
+        "image": "/assets/images/background.jpg",
+        "summary": "The source for this site, built with React, Bulma, and Vite.",
+        "path": "/projects/portfolio/",
+        "story": "A repository can show how I built something. I wanted a place to explain why I built it, who uses it, and how it connects to the rest of my work. That includes the projects on my workbench as well as the ones on GitHub.\n\nVite renders the React pages to HTML at build time. Bulma provides the foundation for the layout and form controls. A Cloudflare Worker handles the contact form.",
+        "links": {
+            "Source on GitHub": "https://github.com/wsabol/willsabol"
+        }
+    }
+]
